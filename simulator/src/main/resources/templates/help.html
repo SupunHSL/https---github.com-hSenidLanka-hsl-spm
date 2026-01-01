@@ -1,0 +1,101 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SPM Simulator</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300" rel="stylesheet"/>
+
+    <link rel="stylesheet" type="text/css" href="webjars/bootstrap/3.3.7/css/bootstrap.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/main.css}" href="../../css/main.css"/>
+
+</head>
+
+<body class="single single-portfolio">
+<div class="container main-body">
+    <h3>Help</h3>
+
+    <div style="height: 1px; border-top: 1px solid #444; width: 100%"></div>
+    <p>This simulator can be used to test GMC, SMPP and Ideamart USSD APIs of SMS Promotion Manager.</p>
+
+    <div style="height: 1px; border-top: 1px solid #444; width: 100%"></div>
+    <section id="genaral-settings">
+        <h4>Genaric Settings</h4>
+        <ul>
+            <li><span class="text-info">UI Refresh Intervals</span>
+
+                <p>This setting is used to configure simulation phone display refresh intervals.</p></li>
+            <li><span class="text-info">UI Refresh Enabled</span>
+
+                <p>UI refreshing feature can be turned off by this setting. By turning off UI refreshing
+                    <span class="text-danger">TPS (Transaction per Second) logging feature is getting enabled.</span>
+                    This feature can be used to monitor MT
+                    (Mobile Terminated) TPS rate <span class="text-danger">during a load test.</span></p></li>
+        </ul>
+    </section>
+    <div style="height: 1px; border-top: 1px solid #444; width: 100%"></div>
+    <section id="gmc-settings">
+        <h4>GMC Simulation Help</h4>
+        <ul>
+            <li><span class="text-info">GMC Url</span>
+
+                <p>Url to configure GMC API end point.</p></li>
+        </ul>
+    </section>
+    <div style="height: 1px; border-top: 1px solid #444; width: 100%"></div>
+    <section id="smpp-settings">
+        <h4>SMPP Simulation Help</h4>
+
+        <p>SMPP simulation can be used to send decoded SMPP request (decoded by SMPP connector). <span
+                style="font-style: italic">Message which is in SMPP protocol should be decoded to use in SPM API.</span>
+        </p>
+        <ul>
+            <li><span class="text-info">SMPP Url</span>
+
+                <p>Url to configure SMPP API end point.</p></li>
+            <li><span class="text-info">Operator</span>
+
+                <p>Operator parameter to be sent with the SMPP request.</p></li>
+            <li><span class="text-info">NSC Type</span>
+
+                <p>NSC Type parameter to be sent with the SMPP request.</p></li>
+            <li><span class="text-info">Encoding</span>
+
+                <p>Encoding parameter to be sent with the SMPP request.</p>
+                <h5>Supported Encodings</h5>
+                <ul>
+                    <li>0 - Plain text. Not getting encoded.</li>
+                    <li>6 - Hex encoding</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+    <div style="height: 1px; border-top: 1px solid #444; width: 100%"></div>
+    <section id="ussd-settings">
+        <h4>Ideamart USSD Simulation Help</h4>
+
+        <p>To initialize USSD flow first needed to dial to a service code with sender address (Message is not required
+            to
+            dial).
+            To continue USSD flow enter message with service code and sender address and click on continue.</p>
+        <ul>
+            <li><span class="text-info">Ideamart USSD Url</span>
+
+                <p>Url to configure Ideamart USSD API end point.</p></li>
+            <li><span class="text-info">Application ID</span>
+
+                <p>Application ID parameter to be sent with the request.</p></li>
+            <li><span class="text-info">Password</span>
+
+                <p>Password parameter to be sent with the request.</p></li>
+            <li><span class="text-info">Encoding</span>
+
+                <p>Encoding parameter to be sent with the request.</p></li>
+            <li><span class="text-info">Version</span>
+
+                <p>Version parameter to be sent with the request.</p></li>
+        </ul>
+    </section>
+</div>
+</body>
+</html>

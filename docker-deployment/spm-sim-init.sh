@@ -1,0 +1,1 @@
+java -jar spm-simulator.jar

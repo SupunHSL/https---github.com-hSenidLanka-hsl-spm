@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.1.1.final using JasperReports Library version 6.1.1  -->
+<!-- 2016-06-24T16:02:59 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cvresponseReport" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5fa1c4fa-57d7-4afb-9568-0e0b13156e8e">
+	<parameter name="title" class="java.lang.String"/>
+	<parameter name="fromDate" class="java.util.Date"/>
+	<parameter name="toDate" class="java.util.Date"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="receivedMsg" class="java.lang.String"/>
+	<field name="receivedTime" class="java.util.Date"/>
+	<field name="responseMsg" class="java.lang.String"/>
+	<field name="msisdn" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="55" splitType="Stretch">
+			<textField>
+				<reportElement x="3" y="6" width="397" height="24" uuid="81560e22-2d98-4a1a-8188-f7b134a5cac2"/>
+				<textElement>
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{title}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="454" y="4" width="100" height="16" uuid="716826e1-50e2-4a20-89a2-9cc7daee112f"/>
+				<textFieldExpression><![CDATA[$P{fromDate}!=null?$P{fromDate}:""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="454" y="26" width="100" height="16" uuid="08d6ff9b-32ba-47ac-a45c-899df24d2c8f">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{toDate}!=null?$P{toDate}:""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="411" y="4" width="39" height="17" uuid="32d1fb97-c2cb-4a77-a303-54918a692303"/>
+				<textFieldExpression><![CDATA[$P{fromDate}!=null?"From:":""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="411" y="27" width="39" height="15" uuid="9cda6ec0-03f1-420a-90e9-c379b6ee4885"/>
+				<textFieldExpression><![CDATA[$P{toDate}!=null?"To:":""]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="36" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="32" splitType="Stretch">
+			<staticText>
+				<reportElement x="3" y="1" width="107" height="15" uuid="3765c172-9caa-49be-ad7a-194ca116d9b4"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[MSISDN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="120" y="1" width="130" height="15" uuid="6522991d-f2ff-4e29-88a4-9db4539ee557"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Received Message]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="264" y="1" width="110" height="15" uuid="ebf6e035-f59f-410b-9e4d-4d60d5ba4df3"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Received Time]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="391" y="1" width="153" height="15" uuid="1a3ebe48-9a8b-4441-9b67-463e56ca860e"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Response Message]]></text>
+			</staticText>
+			<line>
+				<reportElement x="-3" y="23" width="543" height="1" uuid="b55d1223-b8ef-4bac-af7c-78fa169d95e1"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="32" splitType="Stretch">
+			<textField>
+				<reportElement x="3" y="2" width="97" height="20" uuid="235ffddc-c8ec-48b6-9e04-ea292478b9db">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{msisdn}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="264" y="2" width="100" height="20" uuid="58a111ff-b57c-43ef-b132-536bb739787e">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{receivedTime}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="392" y="2" width="148" height="20" uuid="44dd1634-7ec5-4bb1-8d27-464c6de8d572">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{responseMsg}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="119" y="2" width="131" height="20" uuid="c7d0c6ac-1e80-42c4-b055-74a7e28f27c8"/>
+				<textFieldExpression><![CDATA[$F{receivedMsg}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<textField>
+				<reportElement key="alinment" positionType="FixRelativeToBottom" mode="Opaque" x="-11" y="5" width="515" height="13" backcolor="#E6E6E6" uuid="12b49cfb-efb4-4751-8c28-2eed67f4ffca">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement mode="Opaque" x="504" y="5" width="40" height="13" backcolor="#E6E6E6" uuid="67cc5ebe-9f4f-4298-a703-72dc4d1047b4">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement x="-11" y="6" width="100" height="18" uuid="039b75c4-db7c-4458-8cf1-820259afe64f"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

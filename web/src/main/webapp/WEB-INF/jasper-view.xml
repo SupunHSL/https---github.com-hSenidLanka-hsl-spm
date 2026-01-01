@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+
+    <bean id="responseReportPdf"
+          class="org.springframework.web.servlet.view.jasperreports.JasperReportsPdfView"
+          p:url="classpath:reports/responseReportPDF.jrxml"
+          p:reportDataKey="dataSource">
+        <property name="headers">
+            <props>
+                <prop key="Content-Disposition">
+                    attachment; filename=campaign-report.pdf
+                </prop>
+            </props>
+        </property>
+    </bean>
+
+    <bean id="responseReportCSV"
+          class="org.springframework.web.servlet.view.jasperreports.JasperReportsCsvView"
+          p:url="classpath:reports/responseReportCSV.jrxml"
+          p:reportDataKey="dataSource">
+        <property name="headers">
+            <props>
+                <prop key="Content-Disposition">
+                    attachment; filename=campaign-report.csv
+                </prop>
+            </props>
+        </property>
+    </bean>
+
+    <bean id="voteStatisticPDF"
+          class="org.springframework.web.servlet.view.jasperreports.JasperReportsPdfView"
+          p:url="classpath:reports/voteStatisticReport.jrxml"
+          p:reportDataKey="dataSource">
+        <property name="headers">
+            <props>
+                <prop key="Content-Disposition">
+                    attachment; filename=campaign-voting-summary-report.pdf
+                </prop>
+            </props>
+        </property>
+    </bean>
+
+</beans>

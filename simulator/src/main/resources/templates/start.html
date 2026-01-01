@@ -1,0 +1,460 @@
+<!DOCTYPE HTML>
+<!--
+  ~ (C) Copyright 2016 hSenid Mobile Solutions (Pvt) Limited.
+  ~ All Rights Reserved.
+  ~ <p/>
+  ~ These materials are unpublished, proprietary, confidential source code of
+  ~ hSenid Mobile Solutions (Pvt) Limited and constitute a TRADE SECRET
+  ~ of hSenid Mobile Solutions (Pvt) Limited.
+  ~ <p/>
+  ~ hSenid Mobile Solutions (Pvt) Limited retains all title to and intellectual
+  ~ property rights in these materials.
+  ~
+  ~ @Author Yasitha Thilakaratne
+  ~ @Since 2/14/17 12:06 PM
+  -->
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SPM Simulator</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300" rel="stylesheet"/>
+
+    <link rel="stylesheet" type="text/css" href="webjars/bootstrap/3.3.7/css/bootstrap.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/main.css}" href="../../css/main.css"/>
+
+</head>
+
+<body class="single single-portfolio">
+
+<!-- Start Wrap All -->
+<div id="startDiv" class="wrap_all">
+    <!-- Start Main -->
+    <div style="display: block;" id="main">
+        <div id="content">
+            <section>
+                <div class="fullimage-container">
+                    <div class="box-overlay">
+                        <div class="conte-title">
+                            <h2 class="title-pro">SPM Simulator</h2>
+
+                            <h3 class="capt"><p style="color: rgb(51, 122, 183);">API Tester</p></h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div id="uiDiv" class="container" style="display: none">
+
+    <div class="main-body">
+        <h3>SPM Simulator</h3>
+        <ul class="nav nav-pills sim-nav">
+            <li class="active"><a href="#sectionA" data-toggle="tab">SMS</a></li>
+            <li><a href="#sectionB" data-toggle="tab">USSD</a></li>
+        </ul>
+
+        <div class="tab-content">
+
+            <div id="sectionA" class="tab-pane fade in active">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-wrapper">
+                            <div class="phone-outer">
+                                <img th:src="@{/images/smartphone_black.png}" style="width: 180px;height: 339px;"/>
+
+                                <div class="phone-inner">
+                                    <div id="smsLoading" class="loading-overlay" style="display: none">
+                                        <div class="loader"></div>
+                                    </div>
+                                    <!--<div class="view phone-starting">
+                                        <div class="plane main">
+                                            <div class="circle"></div>
+                                            <div class="circle"></div>
+                                            <div class="circle"></div>
+                                            <div class="circle"></div>
+                                            <div class="circle"></div>
+                                            <div class="circle"></div>
+                                        </div>
+                                    </div>-->
+
+                                    <div id="phoneTextSMS" style="overflow-y: auto; height: 100%; white-space: pre-line;">
+                                    </div>
+                                </div>
+                            </div>
+                            <small>This application will simulate the process of SMS sending.<br/>
+                                Simulator may spend additional delay to refresh screen. Delay can be between 0 - <span th:text="${refreshIntervals}"></span>s.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-wrapper">
+
+                            <form id="form-sms" class="form-horizontal">
+                                <div class="form-group">
+                                    <div class="col-sm-offset-3 col-sm-10">
+                                        <h4>Control Panel</h4>
+
+                                        <p id="SMSERROR" style="color: #AE3636;font-size: 15px;"></p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-sm-offset-3 col-sm-10">
+                                        <label class="radio-inline"><input type="radio" name="type"
+                                                                           value="SMPP"/>SMPP</label>
+                                        <label class="radio-inline"><input type="radio" name="type" value="GMC"
+                                                                           checked="checked"/>GMC</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-sm-3">Short code</label>
+
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="txtSMSShortCode"
+                                               placeholder="Short code"/>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-sm-3">Sender</label>
+
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="txtSMSSender"
+                                               placeholder="07XXXXXXXX"/>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-sm-3">Message</label>
+
+                                    <div class="col-sm-9">
+                                    <textarea class="form-control" rows="5" id="txtSMSMessage" style="max-width: 100%"
+                                              placeholder="Message"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-sm-offset-3 col-sm-10">
+                                        <button type="submit" id="btnSMS" class="btn">Send</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="sectionB" class="tab-pane fade in">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-wrapper">
+                            <div class="phone-outer">
+                                <img th:src="@{/images/smartphone_black.png}" style="width: 180px;height: 339px;"/>
+
+                                <div class="phone-inner">
+                                    <div id="ussdLoading" class="loading-overlay" style="display: none">
+                                        <div class="loader"></div>
+                                    </div>
+                                    <div id="phoneTextUSSD" style="overflow-y: auto; height: 100%; white-space: pre-line;">
+                                    </div>
+                                </div>
+                            </div>
+                            <small>This application will simulate the process of USSD dialing.<br/>
+                                Simulator may spend additional delay to refresh screen. Delay can be between 0 - <span th:text="${refreshIntervals}"></span>s.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-wrapper">
+
+                            <div class="form-horizontal">
+                                <div class="form-group">
+                                    <div class="col-sm-offset-3 col-sm-10">
+                                        <h4>Control Panel</h4>
+
+                                        <p id="USSDERROR" style="color: #AE3636;font-size: 15px;"></p>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-sm-3">Service Code</label>
+
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="txtUSSDServiceCode"
+                                               placeholder="Short code"/>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-sm-3">Sender</label>
+
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="txtUSSDSender"
+                                               placeholder="07XXXXXXXX"/>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-sm-3">Message</label>
+
+                                    <div class="col-sm-9">
+                                    <textarea class="form-control" rows="5" id="txtUSSDMessage" style="max-width: 100%"
+                                              placeholder="Message"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-sm-offset-3 col-sm-10">
+                                        <button type="button" id="btnDial" class="btn">Dial</button>
+                                        <button type="button" id="btnCont" class="btn">Continue</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <a th:href="@{/config}" class="small-link">Config</a>&nbsp;&nbsp;<a th:href="@{/help}" class="small-link">Help</a>
+
+
+    </div>
+
+</div>
+
+<script type="text/javascript" src="webjars/jquery/2.2.4/jquery.min.js"></script>
+<script type="text/javascript" src="webjars/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+<script th:inline="javascript">
+    setTimeout(function () {
+        $('#startDiv').fadeOut(1000)
+        setTimeout(function () {
+            $('#uiDiv').show();
+        }, 1000);
+
+        setTimeout(function () {
+            $('.phone-starting').fadeOut(600);
+        }, 4200);
+    }, 2000);
+
+    $(document).ready(function () {
+
+        $("#form-sms").submit(function (event) {
+            $('#phoneTextSMS').html('');
+
+            //stop submit the form, we will post it manually.
+            event.preventDefault();
+
+            if ($("#txtSMSSender").val() == '') {
+                $('#SMSERROR').html('Enter sender MSISDN');
+                return;
+            }
+            if ($("#txtSMSMessage").val() == '') {
+                $('#SMSERROR').html('Enter SMS body');
+                return;
+            }
+            if ($("#txtSMSShortCode").val() == '') {
+                $('#SMSERROR').html('Enter short code');
+                return;
+            }
+
+            sms_ajax_submit();
+
+        });
+
+    });
+
+    function sms_ajax_submit() {
+
+
+        var request = {};
+        request["shortCode"] = $("#txtSMSShortCode").val();
+        request["sender"] = $("#txtSMSSender").val();
+        request["message"] = $("#txtSMSMessage").val();
+        request["requestType"] = $('input[name="type"]:checked').val();
+
+
+        $('#SMSERROR').html('');
+        $("#txtSMSMessage").val('');
+        $('#smsLoading').show();
+
+        const sms_send_url = /*[[@{/message/send}]]*/'';
+
+        $.ajax({
+            type: "POST",
+            contentType: "application/json",
+            url: sms_send_url,
+            data: JSON.stringify(request),
+            dataType: 'json',
+            cache: false,
+            timeout: 600000,
+            success: function (data) {
+
+                if (data.status == 'ERROR') {
+                    if (data.message == 'NOT_FOUND') {
+                        $('#SMSERROR').html('SPM instance was not found. Please check server status <br/> and URL configurations.');
+                    } else {
+                        $('#SMSERROR').html('Error occurred. Please check configurations and<br/>whether correct connectivity type is selected.');
+                    }
+                    $('#smsLoading').hide();
+                } else {
+
+                }
+
+            },
+            error: function (e) {
+                $('#SMSERROR').html('Error in simulator!');
+                $('#smsLoading').hide();
+            }
+        });
+    }
+
+    $('#btnDial').click(function () {
+        $('#phoneTextUSSD').html('');
+        if ($("#txtUSSDServiceCode").val() == '') {
+            $('#USSDERROR').html('Enter service code');
+            return;
+        }
+        if ($("#txtUSSDSender").val() == '') {
+            $('#USSDERROR').html('Enter sender MSISDN');
+            return;
+        }
+        ussd_dial_ajax_submit();
+    });
+
+    function ussd_dial_ajax_submit() {
+        var request = {};
+        request["serviceCode"] = $("#txtUSSDServiceCode").val();
+        request["sender"] = $("#txtUSSDSender").val();
+
+        $('#USSDERROR').html('');
+
+        $('#ussdLoading').show();
+
+        const ussd_dial_url = /*[[@{/ussd/dial}]]*/'';
+
+        $.ajax({
+            type: "POST",
+            contentType: "application/json",
+            url: ussd_dial_url,
+            data: JSON.stringify(request),
+            dataType: 'json',
+            cache: false,
+            timeout: 600000,
+            success: function (data) {
+
+                if (data.status == 'ERROR') {
+                    if (data.message == 'NOT_FOUND') {
+                        $('#USSDERROR').html('SPM instance was not found. Please check server status <br/> and URL configurations.');
+                    } else {
+                        $('#USSDERROR').html('Error occurred.');
+                    }
+                    $('#ussdLoading').hide();
+                } else {
+
+                }
+
+            },
+            error: function (e) {
+                $('#USSDERROR').html('Error in simulator!');
+                $('#ussdLoading').hide();
+            }
+        });
+    }
+
+    $('#btnCont').click(function () {
+        $('#phoneTextUSSD').html('');
+        if ($("#txtUSSDServiceCode").val() == '') {
+            $('#USSDERROR').html('Enter service code');
+            return;
+        }
+        if ($("#txtUSSDSender").val() == '') {
+            $('#USSDERROR').html('Enter sender MSISDN');
+            return;
+        }
+        if ($("#txtUSSDMessage").val() == '') {
+            $('#USSDERROR').html('Enter USSD message');
+            return;
+        }
+        ussd_cont_ajax_submit();
+    });
+
+    function ussd_cont_ajax_submit() {
+        var request = {};
+        request["shortCode"] = $("#txtUSSDServiceCode").val();
+        request["sender"] = $("#txtUSSDSender").val();
+        request["message"] = $("#txtUSSDMessage").val();
+        request["requestType"] = 'ID_USSD';
+
+
+        $('#USSDERROR').html('');
+        $("#txtUSSDMessage").val('');
+
+        $('#ussdLoading').show();
+
+        const ussd_cont_url = /*[[@{/message/send}]]*/'';
+
+        $.ajax({
+            type: "POST",
+            contentType: "application/json",
+            url: ussd_cont_url,
+            data: JSON.stringify(request),
+            dataType: 'json',
+            cache: false,
+            timeout: 600000,
+            success: function (data) {
+
+                if (data.status == 'ERROR') {
+                    if (data.message == 'NOT_FOUND') {
+                        $('#USSDERROR').html('SPM instance was not found. Please check server status <br/> and URL configurations.');
+                    } else if (data.message == 'DIAL_FIRST') {
+                        $('#USSDERROR').html('USSD session has not been initialized. Dial first');
+                    } else {
+                        $('#USSDERROR').html('Error occurred.');
+                    }
+                    $('#ussdLoading').hide();
+                } else {
+
+                }
+
+            },
+            error: function (e) {
+                $('#USSDERROR').html('Error in simulator!');
+                $('#ussdLoading').hide();
+            }
+        });
+    }
+
+    //UI updates
+    function updateReceivedSMS() {
+        const get_sms_url = /*[[@{/get/sms}]]*/'';
+        $.get(get_sms_url, function(data, status){
+            $('#phoneTextSMS').html(data);
+            $('#smsLoading').hide();
+        });
+    }
+
+    function updateReceivedUSSD() {
+        const get_ussd_url = /*[[@{/get/ussd}]]*/'';
+        $.get(get_ussd_url, function(data, status){
+            $('#phoneTextUSSD').html(data);
+            $('#ussdLoading').hide();
+        });
+    }
+
+    const ui_refresh_enabled = [[${uiRefreshEnabled}]];
+
+    if (ui_refresh_enabled) {
+        setInterval(updateReceivedSMS, 5000);
+        setInterval(updateReceivedUSSD, 5000);
+    }
+</script>
+
+</body>
+
+</html>

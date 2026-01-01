@@ -1,0 +1,73 @@
+version: '3.3'
+networks:
+  spm-net:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/24
+services:
+  builder:
+    image: veronb/java7-maven3
+    container_name: spm-builder
+    volumes:
+      - ../:/home/src
+      - ./mvn-build.sh:/home/src/init.sh
+    entrypoint: ["/bin/bash", "/home/src/init.sh"]
+    #entrypoint: ["tail", "-f", "/dev/null"]
+
+  db:
+    image: mysql:5.5
+    container_name: spm-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+      - ./dump.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      spm-net:
+        ipv4_address: 172.20.0.11
+
+  tomcat:
+    image: tomcat:7.0.57-jre7
+    container_name: spm-tomcat
+    ports: 
+      - "8080:8080"
+    depends_on:
+      builder:
+        condition: service_completed_successfully
+    links:
+      - db
+    expose:
+      - "8080"
+    volumes:
+      - ./logs:/hms/spm/logs
+      - ../messenger/target/spm-messenger.war:/usr/local/tomcat/webapps/spm-messenger.war
+      - ../web/target/spm-web.war:/usr/local/tomcat/webapps/spm-web.war
+      - ../ussd/target/spm-ussd-connector.war:/usr/local/tomcat/webapps/spm-ussd-connector.war
+      #- ./smpp-gate.war:/usr/local/tomcat/webapps/smpp-gate.war
+    environment:
+      - JPDA_ADDRESS=5005
+      - JPDA_TRANSPORT=dt_socket
+    networks:
+      spm-net:
+        ipv4_address: 172.20.0.10
+
+  simulator:
+    image: williamyeh/java7
+    container_name: spm-sim
+    depends_on:
+      - tomcat
+    working_dir: /spm-simulator
+    ports: 
+      - "8888:8888"
+    expose:
+      - "8888"
+    volumes:
+      - ../simulator/target:/spm-simulator
+      - ./spm-sim-init.sh:/spm-simulator/spm-sim-init.sh
+    entrypoint: ["/bin/bash", "/spm-simulator/spm-sim-init.sh"]
+    networks:
+      spm-net:
+        ipv4_address: 172.20.0.12

@@ -1,0 +1,182 @@
+/*
+ * (C) Copyright 2016 hSenid Mobile Solutions (Pvt) Limited.
+ * All Rights Reserved.
+ * <p/>
+ * These materials are unpublished, proprietary, confidential source code of
+ * hSenid Mobile Solutions (Pvt) Limited and constitute a TRADE SECRET
+ * of hSenid Mobile Solutions (Pvt) Limited.
+ * <p/>
+ * hSenid Mobile Solutions (Pvt) Limited retains all title to and intellectual
+ * property rights in these materials.
+ *
+ * @Author Yasitha Thilakaratne
+ * @Since 12/7/16 4:49 PM
+ */
+
+/**************************
+SPM PLUGIN CUSTOMIZATIONS
+***************************/
+/*
+ * Use this file to override plugin css
+ */
+
+/* select 2 customizations */
+.select2-container {
+    width: 100% !important;
+}
+
+/* bootstrap table customizations */
+
+.bootstrap-table .table {
+    border-bottom: none;
+}
+
+.bootstrap-table thead {
+    text-transform: uppercase;
+    background-color: #f0f0f0;
+}
+
+.table thead tr th {
+    font-weight: 500;
+}
+
+.bootstrap-table .btn-default {
+    background-color: #dedede;
+    border-color: #dedede;
+}
+
+.bootstrap-table .btn-default > i[class^="icon-"], .bootstrap-table .btn-default > i[class*="icon-"] {
+    color: #454545;
+}
+
+.bootstrap-table .btn-default:hover, .bootstrap-table .btn-default:active {
+    background-color: #efefef;
+}
+
+.bootstrap-table .table, .bootstrap-table .table > tbody > tr > th, .bootstrap-table .table > tfoot > tr > th, .bootstrap-table .table > thead > tr > td, .bootstrap-table .table > tbody > tr > td, .bootstrap-table .table > tfoot > tr > td {
+    padding: 5px !important;
+    line-height: 1.6!important;
+}
+
+.bootstrap-table .label {
+    font-size: 12px;
+    padding: 1px 5px 1px 5px;
+}
+
+.table-striped > tbody > tr:nth-of-type(2n+1) {
+    background-color: #ffffff;
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: #ffffff;
+}
+
+.bootstrap-table {
+    overflow: auto;
+}
+
+/* date range picker customizations */
+.daterangepicker .ranges li {
+    color: #636363;
+}
+
+.daterangepicker .ranges li.active, .daterangepicker .ranges li:hover {
+    background: #67809f;
+    border: 1px solid #67809f;
+}
+
+.daterangepicker .btn-success {
+    background-color: #67809f;
+    border-color: #67809f;
+}
+
+.daterangepicker select {
+    font-size: 14px;
+    font-weight: normal;
+    color: #333333;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 0;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    -webkit-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+    transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+}
+
+.daterangepicker [class^="fa-"], .daterangepicker [class^="glyphicon-"], .daterangepicker [class^="icon-"], .daterangepicker [class*=" fa-"], .daterangepicker [class*=" glyphicon-"], .daterangepicker [class*=" icon-"] {
+    color: #BBB;
+}
+
+.daterangepicker .input-mini {
+    width: 100% !important;
+}
+
+.daterangepicker tbody {
+    color: #666;
+}
+
+.daterangepicker .table-condensed > tbody > tr > td, .table-condensed > tbody > tr > th, .table-condensed > tfoot > tr > td, .table-condensed > tfoot > tr > th, .table-condensed > thead > tr > td, .table-condensed > thead > tr > th {
+    padding: 3px;
+}
+
+.daterangepicker td.active, .daterangepicker td.active:hover {
+    background-color: #67809f;
+    border-color: #67809f;
+}
+
+.daterangepicker td.in-range {
+    background: #e7e7e7;
+}
+
+.daterangepicker .calendar.left {
+    margin-right: 10px;
+}
+
+.daterangepicker .calendar th, .daterangepicker .calendar td {
+    font-weight: 100;
+}
+
+.daterangepicker .calendar .calendar-table {
+    padding: 12px;
+}
+
+.daterangepicker .input-mini.active {
+    border: 1px solid #ccc;
+}
+
+.daterangepicker.dropdown-menu {
+    max-width: none;
+    z-index: 10060;
+}
+
+/* bootstrap customization */
+.form-control {
+    font-size: 13px;
+}
+
+.modal-content {
+    -webkit-box-shadow: 0 8px 8px rgba(48, 48, 48, 0.2);
+    box-shadow: 8px 8px rgba(48, 48, 48, 0.2);
+}
+
+/* custom columns */
+.col-md-4-point-5, .col-md-1-point-5 {
+    position: relative;
+    min-height: 1px;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+@media (min-width: 992px) {
+    .col-md-4-point-5, .col-md-1-point-5 {
+        float: left;
+    }
+    .col-md-4-point-5 {
+        width: 31.6%;
+    }
+    .col-md-1-point-5 {
+        width: 10%;
+    }
+}
+
+/* Please add customizations to relevant plugin section for increase maintainability */

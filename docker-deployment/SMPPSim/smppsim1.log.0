@@ -1,0 +1,60 @@
+2014.08.05 11:29:38 366 WARNING 1 DELAYED_INBOUND_QUEUE_PROCESSING_PERIOD not specified. Defaulting to 60
+2014.08.05 11:29:38 391 WARNING 1 DELAYED_INBOUND_QUEUE_MAX_ATTEMPTS not specified. Defaulting to 10
+2014.08.05 11:29:38 392 INFO    1 ==============================================================
+2014.08.05 11:29:38 392 INFO    1 =  SMPPSim Copyright (C) 2006 Selenium Software Ltd
+2014.08.05 11:29:38 392 INFO    1 =  SMPPSim comes with ABSOLUTELY NO WARRANTY; for details
+2014.08.05 11:29:38 392 INFO    1 =  read the license.txt file that was included in the SMPPSim distribution
+2014.08.05 11:29:38 392 INFO    1 =  This is free software, and you are welcome to redistribute it under
+2014.08.05 11:29:38 392 INFO    1 =  certain conditions; Again, see license.txt for details or read the GNU
+2014.08.05 11:29:38 393 INFO    1 =  GPL license at http://www.gnu.org/licenses/gpl.html
+2014.08.05 11:29:38 393 INFO    1 =  ...... end of legal stuff ......
+2014.08.05 11:29:38 393 INFO    1 ==============================================================
+2014.08.05 11:29:38 393 INFO    1 =  
+2014.08.05 11:29:38 393 INFO    1 =  com.seleniumsoftware.SMPPSim 2.6.0
+2014.08.05 11:29:38 393 INFO    1 =  by Martin Woolley (martin@seleniumsoftware.com)
+2014.08.05 11:29:38 393 INFO    1 =  http://www.seleniumsoftware.com
+2014.08.05 11:29:38 393 INFO    1 =  Running with the following parameters:
+2014.08.05 11:29:38 393 INFO    1 =  SMPP_PORT                               :2776
+2014.08.05 11:29:38 394 INFO    1 =  SMPP_CONNECTION_HANDLERS                :10
+2014.08.05 11:29:38 394 INFO    1 =  CONNECTION_HANDLER_CLASS                :com.seleniumsoftware.SMPPSim.StandardConnectionHandler
+2014.08.05 11:29:38 394 INFO    1 =  PROTOCOL_HANDLER_CLASS                  :com.seleniumsoftware.SMPPSim.StandardProtocolHandler
+2014.08.05 11:29:38 394 INFO    1 =  LIFE_CYCLE_MANAGER                      :com.seleniumsoftware.SMPPSim.LifeCycleManager
+2014.08.05 11:29:38 394 INFO    1 =  SMPP_CONNECTION_HANDLERS                :10
+2014.08.05 11:29:38 394 INFO    1 =  INBOUND_QUEUE_CAPACITY                  :1000
+2014.08.05 11:29:38 394 INFO    1 =  OUTBOUND_QUEUE_CAPACITY                 :1000
+2014.08.05 11:29:38 394 INFO    1 =  MESSAGE_STATE_CHECK_FREQUENCY           :5000
+2014.08.05 11:29:38 395 INFO    1 =  MAX_TIME_ENROUTE                        :10000
+2014.08.05 11:29:38 395 INFO    1 =  PERCENTAGE_THAT_TRANSITION              :75
+2014.08.05 11:29:38 395 INFO    1 =  PERCENTAGE_DELIVERED                    :90
+2014.08.05 11:29:38 395 INFO    1 =  PERCENTAGE_UNDELIVERABLE                :6
+2014.08.05 11:29:38 395 INFO    1 =  PERCENTAGE_ACCEPTED                     :2
+2014.08.05 11:29:38 395 INFO    1 =  PERCENTAGE_REJECTED                     :2
+2014.08.05 11:29:38 395 INFO    1 =  DISCARD_FROM_QUEUE_AFTER                :60000
+2014.08.05 11:29:38 395 INFO    1 =  OUTBIND_ENABLED                         :false
+2014.08.05 11:29:38 395 INFO    1 =  OUTBIND_ESME_IP_ADDRESS                 :null
+2014.08.05 11:29:38 396 INFO    1 =  OUTBIND_ESME_PORT		                :0
+2014.08.05 11:29:38 396 INFO    1 =  OUTBIND_ESME_PASSWORD                   :2
+2014.08.05 11:29:38 396 INFO    1 =  HTTP_PORT                               :10088
+2014.08.05 11:29:38 396 INFO    1 =  HTTP_THREADS                            :1
+2014.08.05 11:29:38 396 INFO    1 =  DOCROOT                                 :www
+2014.08.05 11:29:38 396 INFO    1 =  AUTHORISED_FILES                        :/css/style.css,/index.htm,/inject_mo.htm,/favicon.ico,/images/logo.gif,/images/dots.gif,/user-guide.htm,/images/homepage.gif,/images/inject_mo.gif
+2014.08.05 11:29:38 396 INFO    1 =  INJECT_MO_PAGE                          :/inject_mo.htm
+2014.08.05 11:29:38 396 INFO    1 =  SMSCID                                  :SMPPSim
+2014.08.05 11:29:38 397 INFO    1 =  DELIVERY_MESSAGES_PER_MINUTE            :0
+2014.08.05 11:29:38 397 INFO    1 =  DELIVER_MESSAGES_FILE                   :N/A
+2014.08.05 11:29:38 397 INFO    1 =  LOOPBACK                                :false
+2014.08.05 11:29:38 397 INFO    1 =  CAPTURE_REQUESTS_BINARY                 :false
+2014.08.05 11:29:38 397 INFO    1 =  CAPTURE_REQUESTS_BINARY_TO_FILE         :sme_binary.capture
+2014.08.05 11:29:38 397 INFO    1 =  CAPTURE_RESPONSES_BINARY                :false
+2014.08.05 11:29:38 397 INFO    1 =  CAPTURE_RESPONSES_BINARY_TO_FILE        :smppsim_binary.capture
+2014.08.05 11:29:38 397 INFO    1 =  CAPTURE_REQUESTS_DECODED                :false
+2014.08.05 11:29:38 397 INFO    1 =  CAPTURE_REQUESTS_DECODED_TO_FILE        :sme_decoded.capture
+2014.08.05 11:29:38 398 INFO    1 =  CAPTURE_RESPONSES_DECODED               :false
+2014.08.05 11:29:38 398 INFO    1 =  CAPTURE_RESPONSES_DECODED_TO_FILE       :smppsim_decoded.capture
+2014.08.05 11:29:38 398 INFO    1 =  CALLBACK                                :false
+2014.08.05 11:29:38 398 INFO    1 =  
+2014.08.05 11:29:38 398 INFO    1 ==============================================================
+2014.08.05 11:29:38 409 SEVERE  1 Exception creating SMPP server: java.net.BindException: Address already in use
+2014.08.05 11:29:38 410 SEVERE  1 Exception during start up Address already in use
+2014.08.05 11:29:38 410 SEVERE  1 Exception is of type: java.net.BindException
+2014.08.05 11:29:38 410 SEVERE  1 Exception during start up

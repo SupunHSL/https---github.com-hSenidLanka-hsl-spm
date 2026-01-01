@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<!--
+  ~  (C) Copyright 2015 hSenid Mobile Solutions (Pvt) Limited.
+  ~  All Rights Reserved.
+  ~ <p/>
+  ~ These materials are unpublished, proprietary, confidential source code of
+  ~ hSenid Mobile Solutions (Pvt) Limited and constitute a TRADE SECRET
+  ~ of hSenid Mobile Solutions (Pvt) Limited.
+  ~ <p/>
+  ~ hSenid Mobile Solutions (Pvt) Limited retains all title to and intellectual
+  ~ property rights in these materials.
+  ~
+  -->
+
+<!--
+This file maps ussd screens.
+command names should match bean ids in commandName-beans.xml
+-->
+<ussdScreens>
+    <!--Do not change ussd screen ids and names-->
+
+    <!-- Main flow-->
+    <ussdScreen id="1">
+        <name>select_campaign</name>
+        <message>Welcome to Derana Voting {ussdCode}.\n\nPlease select the show you wish to vote</message>
+        <dynamicMenuClass>Campaign</dynamicMenuClass>
+        <nextScreenId>2</nextScreenId>
+    </ussdScreen>
+
+    <ussdScreen id="2">
+        <name>select_vote</name>
+        <message>{campaignName}\n\nPlease select the participant you wish to vote</message>
+        <dynamicMenuClass>VoteOption</dynamicMenuClass>
+        <nextScreenId>3</nextScreenId>
+    </ussdScreen>
+
+    <ussdScreen id="3">
+        <name>vote_success</name>
+        <message>You have successfully voted for {voteName} on {campaignName}</message>
+        <ussdMenuItems>
+            <ussdMenuItem id="2" menuId="1" nextScreenId="3">Vote Again</ussdMenuItem>
+            <ussdMenuItem id="3" menuId="2" nextScreenId="2">{campaignName} vote List</ussdMenuItem>
+            <ussdMenuItem id="4" menuId="00" nextScreenId="1">Main menu</ussdMenuItem>
+        </ussdMenuItems>
+    </ussdScreen>
+
+    <!-- Error screens -->
+    <!--error name screens must suffix with 'error'-->
+    <ussdScreen id="4">
+        <name>init_error</name>
+        <message>{errorMsg}</message>
+    </ussdScreen>
+
+    <ussdScreen id="5">
+        <name>cont_error</name>
+        <message>Unexpected Error Occurred while processing your requset.</message>
+        <ussdMenuItems>
+            <ussdMenuItem id="6" menuId="00" nextScreenId="1">MainMenu</ussdMenuItem>
+        </ussdMenuItems>
+    </ussdScreen>
+
+    <ussdScreen id="6">
+        <name>selection_error</name>
+        <message>Selected option is not valid. Please enter a option from the displayed menu.</message>
+        <ussdMenuItems>
+            <ussdMenuItem id="5" menuId="99">Back</ussdMenuItem>
+        </ussdMenuItems>
+    </ussdScreen>
+</ussdScreens>

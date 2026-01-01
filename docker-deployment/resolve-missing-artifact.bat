@@ -1,0 +1,2 @@
+docker exec spm-builder mkdir -p /root/.m2/repository/org/olap4j/olap4j/0.9.7.309-JS-3
+docker cp olap4j-0.9.7.309-JS-3.jar spm-builder:/root/.m2/repository/org/olap4j/olap4j/0.9.7.309-JS-3/olap4j-0.9.7.309-JS-3.jar

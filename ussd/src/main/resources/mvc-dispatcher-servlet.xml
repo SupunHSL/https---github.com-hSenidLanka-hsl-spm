@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  (C) Copyright 2015 hSenid Mobile Solutions (Pvt) Limited.
+  ~  All Rights Reserved.
+  ~ <p/>
+  ~ These materials are unpublished, proprietary, confidential source code of
+  ~ hSenid Mobile Solutions (Pvt) Limited and constitute a TRADE SECRET
+  ~ of hSenid Mobile Solutions (Pvt) Limited.
+  ~ <p/>
+  ~ hSenid Mobile Solutions (Pvt) Limited retains all title to and intellectual
+  ~ property rights in these materials.
+  ~
+  -->
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+       http://www.springframework.org/schema/context
+       http://www.springframework.org/schema/context/spring-context-3.0.xsd
+       http://www.springframework.org/schema/mvc
+       http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd
+       http://www.springframework.org/schema/tx
+       http://www.springframework.org/schema/tx/spring-tx-3.0.xsd">
+
+    <context:component-scan base-package="hms.spm"/>
+    <mvc:annotation-driven/>
+    <context:property-placeholder location="classpath:system.properties" ignore-resource-not-found="true"
+                                  ignore-unresolvable="true"/>
+
+    <!--DB and Hibernate configurations-->
+    <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+        <property name="driverClass" value="${mysql.connection.driver.class}"/>
+        <property name="jdbcUrl" value="${mysql.connection.url}"/>
+        <property name="user" value="${mysql.connection.username}"/>
+        <property name="password" value="${mysql.connection.password}"/>
+        <!--C3P0 properties-->
+        <property name="acquireIncrement" value="${c3p0.acquire.increment}"/>
+        <property name="idleConnectionTestPeriod" value="${c3p0.max.idle.time}"/>
+        <property name="maxPoolSize" value="${c3p0.max.pool.size}"/>
+        <property name="minPoolSize" value="${c3p0.min.pool.size}"/>
+        <!--Following properties can be enabled for slow query timeout and debugging-->
+        <!--<property name="acquireRetryAttempts" value="10"/>
+        <property name="unreturnedConnectionTimeout" value="5"/>
+        <property name="debugUnreturnedConnectionStackTraces" value="false"/>-->
+        <property name="maxStatements" value="${c3p0.statement,pool.size}"/>
+    </bean>
+
+    <bean id="sessionFactory" class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">
+        <property name="dataSource" ref="dataSource"/>
+        <property name="packagesToScan" value="hms.spm"/>
+        <property name="hibernateProperties">
+            <props>
+                <prop key="hibernate.dialect">org.hibernate.dialect.MySQL5InnoDBDialect</prop>
+                <prop key="hibernate.show_sql">false</prop>
+                <prop key="format_sql">true</prop>
+                <prop key="use_sql_comments">true</prop>
+                <prop key="hibernate.hbm2ddl.auto">update</prop>
+                <prop key="hibernate.connection.pool_size">5</prop>
+                <prop key="hibernate.c3p0.max_size">15</prop>
+                <prop key="hibernate.c3p0.min_size">10</prop>
+                <prop key="hibernate.c3p0.idle_test_period">60</prop>
+                <prop key="hibernate.id.new_generator_mappings">true</prop>
+            </props>
+        </property>
+    </bean>
+
+    <!-- Transaction Manager -->
+    <tx:annotation-driven transaction-manager="transactionManager"/>
+
+    <bean id="transactionManager" class="org.springframework.orm.hibernate4.HibernateTransactionManager">
+        <property name="sessionFactory" ref="sessionFactory"/>
+    </bean>
+
+    <!-- Ussd connector components-->
+    <bean id="ussdMoExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="${message.core.pool.size}"/>
+        <property name="maxPoolSize" value="${message.max.pool.size}"/>
+        <property name="queueCapacity" value="${message.queue.capacity}"/>
+    </bean>
+
+    <bean id="ussdMtExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="${ussdMt.core.pool.size}"/>
+        <property name="maxPoolSize" value="${ussdMt.max.pool.size}"/>
+        <property name="queueCapacity" value="${ussdMt.queue.capacity}"/>
+    </bean>
+
+    <!-- Ussd connector components-->
+    <bean id="campaignResponseExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="${message.core.pool.size}"/>
+        <property name="maxPoolSize" value="${message.max.pool.size}"/>
+        <property name="queueCapacity" value="${message.queue.capacity}"/>
+    </bean>
+
+    <bean id="abstractUssdConnector" class="hms.spm.ussd.connector.AbstractUssdConnector" abstract="true"/>
+    <bean id="ideaMartUssdConnector" class="hms.spm.ussd.connector.IdeaMartUssdConnector" parent="abstractUssdConnector">
+    </bean>
+
+    <bean id="ussdMoListner" class="hms.spm.ussd.connector.UssdMoListner">
+        <property name="ussdConnector" ref="ideaMartUssdConnector"/>
+    </bean>
+
+    <bean id="ussdMtSender" class="hms.spm.ussd.connector.UssdMtSender">
+        <property name="ussdConnector" ref="ideaMartUssdConnector"/>
+    </bean>
+
+    <!-- spm message processor-->
+    <bean id="moTaskExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="${mo.executor.core.pool.size}"/>
+        <property name="maxPoolSize" value="${mo.executor.max.pool.size}"/>
+        <property name="queueCapacity" value="${mo.executor.queue.capacity}"/>
+    </bean>
+
+    <bean id="mtTaskExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="${mo.executor.core.pool.size}"/>
+        <property name="maxPoolSize" value="${mo.executor.max.pool.size}"/>
+        <property name="queueCapacity" value="${mo.executor.queue.capacity}"/>
+    </bean>
+
+    <bean id="abstractCampaignExecutor" class="hms.spm.messenger.executor.AbstractCampaignExecutor" abstract="true"/>
+    <bean id="responseCampaignExecutor" class="hms.spm.messenger.executor.FeedbackCampaignExecutor"
+          parent="abstractCampaignExecutor"/>
+    <bean id="codeVerifyCampaignExecutor" class="hms.spm.messenger.executor.CodeVerifyCampaignExecutor"
+          parent="abstractCampaignExecutor"/>
+    <bean id="voteCampaignExecutor" class="hms.spm.messenger.executor.VoteCampaignExecutor"
+          parent="abstractCampaignExecutor"/>
+    <bean id="quizCampaignExecutor" class="hms.spm.messenger.executor.QuizCampaignExecutor"
+          parent="abstractCampaignExecutor"/>
+</beans>
+
+

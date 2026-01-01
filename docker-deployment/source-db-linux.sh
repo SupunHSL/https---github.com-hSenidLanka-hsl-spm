@@ -1,0 +1,1 @@
+sudo docker exec -i bmp-db mysql -uuser -ppassword hms_spm < ../data/setup.sql

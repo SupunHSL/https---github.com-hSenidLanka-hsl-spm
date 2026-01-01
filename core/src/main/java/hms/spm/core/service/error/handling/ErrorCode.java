@@ -1,0 +1,117 @@
+/*
+ *  (C) Copyright 2015 hSenid Mobile Solutions (Pvt) Limited.
+ *  All Rights Reserved.
+ * <p/>
+ * These materials are unpublished, proprietary, confidential source code of
+ * hSenid Mobile Solutions (Pvt) Limited and constitute a TRADE SECRET
+ * of hSenid Mobile Solutions (Pvt) Limited.
+ * <p/>
+ * hSenid Mobile Solutions (Pvt) Limited retains all title to and intellectual
+ * property rights in these materials.
+ *
+ * Author: Kusala Rajakaruna
+ *
+ */
+
+package hms.spm.core.service.error.handling;
+
+public enum ErrorCode {
+
+    /**
+     * Each error code should have separate key value pair in messages.properties file.
+     * Property key should be similar to enum and all '_'s should be replaced with '.' and
+     * should be in lower case.
+     */
+
+    /* user mangement error codes */
+    DUPLICATE_USERNAME,
+    INVALID_CONFIRM_PASSWORD,
+    EMPTY_REQUIRED_PARAMETERS,
+    INVALID_USER_CATEGORY,
+    INVALID_USER,
+    INVALID_OLD_PASSWORD,
+    INVALID_USER_CATEGORY_NAME,
+    DUPLICATE_USER_CATEGORY_NAME,
+    EMPTY_PERMISSION_LIST,
+    INVALID_USER_STATE,
+    INVALID_EMAIL,
+    INVALID_PASSWORD_FORMAT,
+
+    /* campaign management error codes*/
+    INVALID_CAMPAIGN,
+    STOPPED_CAMPAIGN,
+    CAMPAIGN_USER_IS_NULL,
+    DUPLICATE_CAMPAIGN_NAME,
+    UNAUTHORIZED_SHORT_CODE,
+    NON_UNIQUE_CAMPAIGN_CONFIGURATION,
+    NON_UNIQUE_EMPTY_KEYWORD_CAMPAIGN_CONFIGURATION,
+    CAMPAIGN_START_TIME_MUST_BE_BEFORE_END_TIME,
+    CAMPAIGN_TYPE_IS_NULL,
+    SHORT_CODE_IS_NULL,
+    CAMPAIGN_ALREADY_EXPIRED,
+    CAMPAIGN_NOT_FOUND,
+    CAMPAIGN_IN_ACTIVE_STATE,
+    CAMPAIGN_END_TIME_MUST_BE_FUTURE_TIME,
+    FROM_TIME_MUST_BE_BEFORE_TO_TIME,
+    CAMPAIGN_REGEX_PATTERN_IS_INVALID,
+    CAMPAIGN_PRODUCT_CODE_IS_NULL,
+    INVALID_PRODUCT_CODE_FORMAT,
+    DUPLICATE_CAMPAIGN_PRODUCT_CODE,
+    ALL_RECORDS_DUPLICATED,
+    EMPTY_CSV_LIST,
+    INVALID_FILE_TYPE,
+    NO_VALID_RECORD_FOUND,
+    CODE_VERIFY_CAMPAIGN_SUCCESS_RESPONSE_IS_EMPTY,
+    STATUS_VALIDATION_NOT_CONFIGURED,
+    EXPIRE_DATE_VALIDATION_NOT_CONFIGURED,
+    CODE_VERIFY_CAMPAIGN_FAIL_RESPONSE_IS_EMPTY,
+    CANNOT_USE_PARAMETERISED_CONTENT_IN_FAIL_RESPONSE,
+    CAMPAIGN_USER_IS_INACTIVE,
+    CAMPAIGN_SHORT_CODE_IS_DISABLED,
+    CAMPAIGN_VOTE_OPTION_LIMIT_EXCEED,
+    CAMPAIGN_VOTE_MUST_BE_NUMERIC,
+    CAMPAIGN_VOTE_RESERVED_CODE,
+    CAMPAIGN_VOTE_EXCEED_MAX_LENGTH,
+    CAMPAIGN_QUESTION_IS_NULL,
+    CAMPAIGN_QUESTION_TEXT_IS_EMPTY,
+    CAMPAIGN_QUESTION_TYPE_IS_NULL,
+    CAMPAIGN_QUESTION_ANSWERS_ARE_EMPTY,
+    CAMPAIGN_QUESTION_ANSWERS_EXCEEDS_MAX_LIMIT,
+    CAMPAIGN_QUESTION_IS_DELETED,
+    CAMPAIGN_INCORRECT_QUESTION_SELECT_METHOD,
+    CAMPAIGN_QUESTION_NOT_AUTHORIZED,
+    CAMPAIGN_QUESTION_OVERLAPPING_TIME_RANGE,
+    CAMPAIGN_QUESTION_TIME_RANGE_NOT_DEFINED,
+    CAMPAIGN_BLACKLISTED_USER_MSISDN_REQUIRED,
+    CAMPAIGN_BLACKLISTED_USER_ALREADY_EXISTS,
+    CAMPAIGN_BLACKLISTED_USER_DOES_NOT_EXIST,
+
+    /*short code management error codes*/
+    PRIVATE_SHORT_CODE_OWNER_CAN_NOT_BE_NULL,
+    DUPLICATE_SHORT_CODE,
+    INVALID_SHORT_CODE,
+    USER_IS_DISABLED,
+    INVALID_SHORT_CODE_STATUS,
+    INVALID_KEYWORD_FORMAT,
+    NO_RUNNING_CAMPAIGNS_FOUND,
+
+    /*ussd promo management error codes*/
+    INVALID_PROMO,
+    INVALID_PROMO_USER,
+    INVALID_SERVICE_CODE,
+    INVALID_CAMPAIGN_LIST,
+    INVALID_PROMO_CAMPAIGN_SHORT_CUT,
+    DUPLICATE_SERVICE_CODE,
+    INVALID_SERVICE_CODE_PATTERN;
+
+    String errorMessageKey;
+
+    ErrorCode() {
+        this.errorMessageKey = "error.code." + this.toString().replace('_', '.').trim().toLowerCase();
+    }
+
+    public String getErrorMessageKey() {
+        return this.errorMessageKey;
+    }
+
+}

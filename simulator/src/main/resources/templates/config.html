@@ -1,0 +1,151 @@
+<!DOCTYPE HTML>
+<!--
+  ~ (C) Copyright 2016 hSenid Mobile Solutions (Pvt) Limited.
+  ~ All Rights Reserved.
+  ~ <p/>
+  ~ These materials are unpublished, proprietary, confidential source code of
+  ~ hSenid Mobile Solutions (Pvt) Limited and constitute a TRADE SECRET
+  ~ of hSenid Mobile Solutions (Pvt) Limited.
+  ~ <p/>
+  ~ hSenid Mobile Solutions (Pvt) Limited retains all title to and intellectual
+  ~ property rights in these materials.
+  ~
+  ~ @Author Yasitha Thilakaratne
+  ~ @Since 2/14/17 12:06 PM
+  -->
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SPM Simulator</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300" rel="stylesheet"/>
+
+    <link rel="stylesheet" type="text/css" href="webjars/bootstrap/3.3.7/css/bootstrap.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/main.css}" href="../../css/main.css"/>
+
+</head>
+
+<body class="single single-portfolio">
+<div class="container main-body">
+    <h3>Simulator Configurations</h3>
+
+    <form class="form-horizontal" th:action="@{/config/save}" method="post">
+        <div class="form-group" style="border-top: 1px solid #444">
+            <div class="col-sm-offset-2 col-sm-10">
+                <h4><a class="help-link" th:href="@{/help#genaral-settings}">Genaric Settings</a></h4>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtRefreshInt">UI refresh intervals</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtRefreshInt" name="uiRefreshIntervals" th:value="${currentConfig.uiRefreshIntervals}" placeholder="UI refresh intervals"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <div class="checkbox">
+                    <label class="control-label"><input name="uiRefreshEnabled" style="margin-top: 8px;" value="true" th:checked="${currentConfig.uiRefreshEnabled}" type="checkbox"/>Enable UI updates <a class="small-link" th:href="@{/help#genaral-settings}">help</a></label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group" style="border-top: 1px solid #444">
+            <div class="col-sm-offset-2 col-sm-10">
+                <h4><a class="help-link" th:href="@{/help#gmc-settings}">GMC Settings</a></h4>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtGMCUrl">GMC url</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtGMCUrl" name="gmcUrl" th:value="${currentConfig.gmcUrl}" placeholder="GMC url"/>
+            </div>
+        </div>
+
+        <div class="form-group" style="border-top: 1px solid #444">
+            <div class="col-sm-offset-2 col-sm-10">
+                <h4><a class="help-link" th:href="@{/help#smpp-settings}">SMPP Settings</a></h4>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtSMPPUrl">SMPP url</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtSMPPUrl" name="smppUrl" th:value="${currentConfig.smppUrl}" placeholder="SMPP url"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtOperator">Operator</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtOperator" name="operator" th:value="${currentConfig.operator}" placeholder="Operator"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtNscType">NSC Type</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtNscType" name="nscType" th:value="${currentConfig.nscType}" placeholder="NSC Type"/>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtSMPPEncoding">Encoding</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtSMPPEncoding" name="spmmEncoding" th:value="${currentConfig.spmmEncoding}" placeholder="Encoding"/>
+            </div>
+        </div>
+
+        <div class="form-group" style="border-top: 1px solid #444">
+            <div class="col-sm-offset-2 col-sm-10">
+                <h4><a class="help-link" th:href="@{/help#ussd-settings}">Ideamart USSD Settings</a></h4>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtIdeamartUSSDUrl">Ideamart USSD Url</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtIdeamartUSSDUrl" name="ideamartUSSDUrl" th:value="${currentConfig.ideamartUSSDUrl}" placeholder="Ideamart USSD url"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtApplicationId">Application ID</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtApplicationId" name="applicationId" th:value="${currentConfig.applicationId}" placeholder="Application ID"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtPassword">Password</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtPassword" name="password" th:value="${currentConfig.password}" placeholder="Password"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtEncoding">Encoding</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtEncoding" name="encoding" th:value="${currentConfig.encoding}" placeholder="Encoding"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="txtVersion">Version</label>
+
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="txtVersion" name="version" th:value="${currentConfig.version}" placeholder="Version"/>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn">Save</button>
+            </div>
+        </div>
+    </form>
+</div>
+</body>
+</html>
